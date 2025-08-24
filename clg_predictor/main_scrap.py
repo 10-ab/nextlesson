@@ -5,8 +5,8 @@ import time
 
 # --- Step 1: Import your individual scraper functions from the correct files ---
 # Ensure the function names inside your files match what you're importing here.
-from scrapers.medicawing_scraper import scrape_medicawing_data 
-from scrapers.mbbscoun import scrape_mbbscoun_data              
+from web_scraper.medicawing_scraper import scrape_medicawing_data 
+from web_scraper.mbbscoun import scrape_mbbscoun_data              
 
 # --- Define the output path robustly ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))

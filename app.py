@@ -14,7 +14,7 @@ from openpyxl import Workbook, load_workbook
 import google.generativeai as genai
 
 # --- Import your custom modules ---
-from college_predictor.predictor import train_admission_model, predict_admission_probability
+from clg_predictor.predictor import train_admission_model, predict_admission_probability
 
 # --- 1. SETUP AND CONFIGURATION ---
 load_dotenv()

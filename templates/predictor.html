@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NEET College Predictor</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        .form-container, .result-container { border: 1px solid #ccc; padding: 1em; border-radius: 8px; margin-bottom: 1em; }
+        .result-container h3 { color: #0056b3; }
+        .probability { font-size: 1.5em; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>NEET College Admission Predictor</h1>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div style="padding: 1em; margin-bottom: 1em; border-radius: 5px; background-color: #f8d7da; color: #721c24;">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="form-container">
+        <form action="/get_prediction" method="post">
+            <label for="marks"><b>Your NEET Marks:</b></label><br>
+            <input type="number" id="marks" name="marks" required value="{{ last_input.marks if last_input }}"><br><br>
+
+            <label for="caste"><b>Your Caste Category:</b></label><br>
+            <select id="caste" name="caste" required>
+                <option value="GENERAL" {% if last_input and last_input.caste == 'GENERAL' %}selected{% endif %}>General</option>
+                <option value="OBC" {% if last_input and last_input.caste == 'OBC' %}selected{% endif %}>OBC</option>
+                <option value="EWS" {% if last_input and last_input.caste == 'EWS' %}selected{% endif %}>EWS</option>
+                <option value="SC" {% if last_input and last_input.caste == 'SC' %}selected{% endif %}>SC</option>
+                <option value="ST" {% if last_input and last_input.caste == 'ST' %}selected{% endif %}>ST</option>
+            </select><br><br>
+
+            <label for="domicile"><b>Your Domicile State:</b></label><br>
+            <input type="text" id="domicile" name="domicile" required value="{{ last_input.domicile if last_input }}"><br><br>
+
+            <label for="college_name"><b>Select College to Check:</b></label><br>
+            <select id="college_name" name="college_name" required>
+                {% for college in colleges %}
+                    <option value="{{ college }}" {% if last_input and last_input.college_name == college %}selected{% endif %}>{{ college }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <input type="submit" value="Predict My Chances">
+        </form>
+    </div>
+
+    {% if prediction %}
+        <div class="result-container">
+            <h3>Prediction Result</h3>
+            {% if prediction.error %}
+                <p style="color: red;"><strong>Error:</strong> {{ prediction.error }}</p>
+            {% else %}
+                <p>For <b>{{ prediction.college_name }}</b>:</p>
+                <p>Your estimated rank is around: <b>{{ prediction.estimated_rank }}</b></p>
+                <p>Your predicted admission probability is:</p>
+                <p class="probability">{{ prediction.admission_probability }}%</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>
